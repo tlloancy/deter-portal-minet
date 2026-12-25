@@ -2,6 +2,71 @@
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
+  var pluginsUrl =
+    "https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[author]=tlloancy&request[per_page]=1&request[fields][description]=0";
+  var themesUrl =
+    "https://api.wordpress.org/themes/info/1.2/?action=query_themes&request[author]=tlloancy&request[per_page]=100&request[fields][description]=0";
+
+  function setText(attr, value) {
+    document.querySelectorAll('[data-wporg="' + attr + '"]').forEach(function (el) {
+      el.textContent = value;
+    });
+  }
+
+  function countLabel(n, one, many) {
+    return n + " " + (n > 1 ? many : one);
+  }
+
+  if (!document.querySelector("[data-wporg]")) return;
+
+  Promise.all([
+    fetch(pluginsUrl).then(function (res) {
+      if (!res.ok) throw new Error("plugins");
+      return res.json();
+    }),
+    fetch(themesUrl).then(function (res) {
+      if (!res.ok) throw new Error("themes");
+      return res.json();
+    }),
+  ])
+    .then(function (pair) {
+      var plugins = pair[0] && pair[0].info ? pair[0].info.results : 0;
+      var themeInfo = pair[1] && pair[1].info ? pair[1].info : null;
+      var themes = pair[1] && pair[1].themes ? pair[1].themes : [];
+      var themeCount = themeInfo ? themeInfo.results : themes.length;
+      if (!plugins && !themeCount) return;
+      var names = themes
+        .map(function (theme) {
+          return theme.name;
+        })
+        .join(", ");
+      setText("plugins-themes", countLabel(plugins, "plugin", "plugins") + ", " + countLabel(themeCount, "thème", "thèmes"));
+      setText(
+        "atelier-intro",
+        "Compte WordPress.org @tlloancy, GitHub, " +
+          countLabel(themeCount, "thème", "thèmes") +
+          ", " +
+          countLabel(plugins, "extension", "extensions") +
+          "."
+      );
+      setText("theme-count", countLabel(themeCount, "thème", "thèmes"));
+      setText("theme-names", names ? names + "." : "Sur WordPress.org.");
+      setText("plugin-count", countLabel(plugins, "extension", "extensions"));
+      setText("plugin-number", String(plugins));
+      setText("theme-number", String(themeCount));
+      setText("theme-names-inline", names ? "thèmes : " + names : "thèmes sur WordPress.org");
+      setText(
+        "plugins-themes-account",
+        countLabel(plugins, "plugin", "plugins") +
+          ", " +
+          countLabel(themeCount, "thème", "thèmes") +
+          " au compte @tlloancy"
+      );
+    })
+    .catch(function () {});
+})();
+
+(function () {
   var panels = document.querySelectorAll(".panel");
 
   function closeAll() {
