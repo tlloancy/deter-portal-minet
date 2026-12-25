@@ -142,7 +142,7 @@
   var audio = new Audio("assets/audio/glitchcat-whatdoyousee.mp3");
   audio.preload = "metadata";
   audio.loop = false;
-  var audioTarget = 0.62 + Math.random() * 0.12;
+  var audioTarget = 0.07 + Math.random() * 0.07;
   var audioRaf = 0;
   var unlocked = false;
   var clipHold = 12 + Math.random() * 6;
@@ -182,8 +182,8 @@
   function wobble(now) {
     if (audio.paused) return;
     audio.volume = Math.max(
-      0.45,
-      Math.min(0.8, audioTarget + Math.sin(now / 900) * 0.04)
+      0.03,
+      Math.min(0.18, audioTarget + Math.sin(now / 900) * 0.035)
     );
     audioRaf = requestAnimationFrame(wobble);
   }
