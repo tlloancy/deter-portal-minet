@@ -337,6 +337,10 @@ a:hover {
   background: #fbe3c8;
 }
 
+#jeux .band-head h2 {
+  margin-bottom: 1.4rem;
+}
+
 #jeux .tiles {
   grid-template-columns: 1fr;
 }
