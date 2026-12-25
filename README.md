@@ -26,7 +26,7 @@ Ouvrir `http://localhost:8080`.
 
 ## Search Console
 
-La propriété **domaine** `sc-domain:deter-mi.net` couvre déjà apex, www et tous les sous-domaines (`portal`, `formation`, `forces`, `t4c`, `support`…). Pas besoin d’enregistrer chaque sous-domaine.
+La propriété **domaine** `sc-domain:deter-mi.net` couvre déjà apex, www et tous les sous-domaines (`portal`, `formation`, `forces`, `support`…). Pas besoin d’enregistrer chaque sous-domaine.
 
 Après déploiement, dans Search Console : sitemaps → `https://portal.deter-mi.net/sitemap.xml` (pas `deter-mi.net/sitemap.xml` : l’apex n’est pas ce site), puis Inspection d’URL sur `https://portal.deter-mi.net/`, `https://portal.deter-mi.net/wordpress-perpignan/` et `https://portal.deter-mi.net/formation-wordpress-perpignan/`.
 
@@ -36,4 +36,4 @@ Le sitemap de ce dépôt ne liste que le hub (même hôte). Les autres sites ont
 
 ## Hors périmètre
 
-Pas de vhost Apache dans ce dépôt. Pas d’export Godot, pas de signaling, pas d’auth T4C.
+Pas de vhost Apache dans ce dépôt. Pas d’export Godot, pas de signaling.

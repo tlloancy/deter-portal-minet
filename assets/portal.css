@@ -333,9 +333,12 @@ a:hover {
   background: #dcefdc;
 }
 
-.tile-t4c,
 .tile-peach {
   background: #fbe3c8;
+}
+
+#jeux .tiles {
+  grid-template-columns: 1fr;
 }
 
 .tile-sky {
